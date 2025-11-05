@@ -1,0 +1,50 @@
+<div class="mt-2">
+  <p><strong>HTTP 状态码：</strong> {{ status_code }}</p>
+  {% if code is not none %}
+    <p><strong>业务码：</strong> {{ code }}</p>
+  {% endif %}
+
+  {% if list and list|length > 0 %}
+    <div class="overflow-auto">
+      <table class="table min-w-full">
+        <thead>
+          <tr>
+            <th>章节ID</th>
+            <th>章节名称</th>
+            <th>章节时长(秒)</th>
+            <th>已学时长</th>
+            <th>未学时长</th>
+            <th>总学习时长</th>
+            <th>学习状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in list %}
+            {% set s = item.sectionDirectoryInfo %}
+            <tr>
+              <td>{{ s.sectionId }}</td>
+              <td>{{ s.sectionName }}</td>
+              <td>{{ s.sectionDuration }}</td>
+              <td>{{ s.studySumDuration or s.studyDuration }}</td>
+              <td>{{ s.noStudyDuration }}</td>
+              <td>{{ s.allSumDuration }}</td>
+              <td>
+                {% set status_map = {'A':'未学习','B':'学习中','C':'已完成'} %}
+                {% set status_color = {'A':'badge','B':'badge','C':'badge badge-success'} %}
+                {% set label = status_map.get(s.viewStatus, s.viewStatus) %}
+                {% set cls = status_color.get(s.viewStatus, 'badge') %}
+                <span class="{{ cls }}">{{ label }}</span>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <details open>
+      <summary>原始返回</summary>
+      <pre class="response">{{ raw }}</pre>
+    </details>
+  {% endif %}
+</div>
+

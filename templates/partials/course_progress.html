@@ -1,0 +1,77 @@
+{% if not task %}
+  <p class="text-red-600">任务不存在</p>
+{% else %}
+  <div class="space-y-2">
+    <div class="flex items-center gap-3">
+      <div>
+        <span class="font-semibold">任务ID：</span>{{ task.task_id }}
+      </div>
+      <div>
+        <span class="font-semibold">状态：</span>
+        {% if task.state == 'done' %}
+          <span class="badge badge-success">已完成</span>
+        {% elif task.state == 'error' %}
+          <span class="badge" style="background:#ef4444;color:#fff;">错误</span>
+        {% elif task.state == 'paused' %}
+          <span class="badge" style="background:#9ca3af;color:#fff;">已暂停</span>
+        {% elif task.state == 'cancelled' %}
+          <span class="badge" style="background:#6b7280;color:#fff;">已取消</span>
+        {% else %}
+          <span class="badge" style="background:#f59e0b;color:#fff;">进行中</span>
+        {% endif %}
+      </div>
+      {% if task.message %}
+        <div class="text-sm text-gray-600">{{ task.message }}</div>
+      {% endif %}
+    </div>
+
+    <div class="flex gap-2">
+      {% if task.state == 'running' %}
+        <button class="btn btn-sm" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"pause"}' hx-target="closest .card-body" hx-swap="innerHTML">暂停</button>
+        <button class="btn btn-sm btn-error" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"cancel"}' hx-target="closest .card-body" hx-swap="innerHTML">取消</button>
+      {% elif task.state == 'paused' %}
+        <button class="btn btn-sm btn-primary" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"resume"}' hx-target="closest .card-body" hx-swap="innerHTML">继续</button>
+        <button class="btn btn-sm btn-error" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"cancel"}' hx-target="closest .card-body" hx-swap="innerHTML">取消</button>
+      {% endif %}
+    </div>
+
+    <div class="overflow-auto">
+      <table class="table table-zebra min-w-full">
+        <thead>
+          <tr>
+            <th>章节名称</th>
+            <th>进度</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in task.sections %}
+            {% set pct = ( (s.done_seconds * 100) // (s.total_seconds or 1) ) %}
+            <tr>
+              <td>{{ s.name }}</td>
+              <td class="align-middle">
+                <progress class="progress progress-primary w-full" value="{{ pct }}" max="100"></progress>
+                <div class="text-xs text-gray-600">{{ s.done_seconds }}/{{ s.total_seconds }} 秒 ({{ pct }}%)</div>
+              </td>
+              <td>
+                {% if s.status == 'done' %}
+                  <span class="badge badge-success">完成</span>
+                {% elif s.status == 'running' %}
+                  <span class="badge" style="background:#f59e0b;color:#fff;">进行中</span>
+                {% elif s.status == 'error' %}
+                  <span class="badge" style="background:#ef4444;color:#fff;">错误</span>
+                  {% if s.error %}<div class="text-xs text-gray-600">{{ s.error }}</div>{% endif %}
+                {% elif s.status == 'cancelled' %}
+                  <span class="badge" style="background:#6b7280;color:#fff;">已取消</span>
+                {% else %}
+                  <span class="badge" style="background:#9ca3af;color:#fff;">等待</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+

@@ -1,0 +1,76 @@
+{% extends "base.html" %} {% block content %}
+<div class="space-y-4">
+  <section>
+    <div class="card bg-base-100 shadow">
+      <div class="card-body">
+        <h2 class="card-title">认证与查询</h2>
+        <form
+          class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
+          id="courses-form"
+          hx-post="/api/student/courses"
+          hx-target="#courses"
+          hx-swap="innerHTML"
+          hx-indicator="#courses-loading"
+        >
+          <div class="form-control">
+            <label class="label"
+              ><span class="label-text">Access_Token</span></label
+            >
+            <input
+              class="input input-bordered"
+              type="text"
+              name="Access_Token"
+              placeholder="粘贴 Access_Token"
+              required
+            />
+          </div>
+          <div class="form-control">
+            <label class="label"
+              ><span class="label-text">专题ID（specialTopicId）</span></label
+            >
+            <input
+              class="input input-bordered"
+              type="text"
+              name="specialTopicId"
+              placeholder="如 gxkpxjh2022"
+              required
+            />
+          </div>
+          <div class="form-control">
+            <button type="submit" class="btn btn-primary w-full">
+              查询课程信息
+            </button>
+          </div>
+          <div class="md:col-span-3">
+            <span
+              id="courses-loading"
+              class="indicator loading loading-spinner loading-sm"
+              aria-hidden="true"
+            ></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card bg-base-100 shadow">
+      <div class="card-body">
+        <h2 class="card-title">课程列表</h2>
+        <div id="courses"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card bg-base-100 shadow">
+      <div class="card-body">
+        <h2 class="card-title">运行面板</h2>
+        <div id="run-panel" class="space-y-2 text-sm text-gray-500">
+          点击某行“查询课程信息/开始刷课”后在此查看章节与进度
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

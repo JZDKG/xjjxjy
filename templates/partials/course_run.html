@@ -1,0 +1,18 @@
+<div class="space-y-4">
+  <div class="card bg-base-100 shadow">
+    <div class="card-body">
+      <h3 class="card-title">章节列表</h3>
+      {% include "partials/sections.html" %}
+    </div>
+  </div>
+
+  <div class="card bg-base-100 shadow" id="course-progress-{{ task_id }}">
+    <div class="card-body">
+      <h3 class="card-title">进度</h3>
+      <div hx-get="/api/course/progress?task_id={{ task_id }}" hx-trigger="load, every 2s" hx-swap="innerHTML">
+        <p>加载进度中…</p>
+      </div>
+    </div>
+  </div>
+</div>
+

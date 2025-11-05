@@ -1,0 +1,29 @@
+:root { color-scheme: light; }
+body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; }
+.header { padding: 16px 24px; border-bottom: 1px solid #ddd; }
+.container { max-width: 1800px; margin: 24px auto; padding: 0 16px; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.form { display: grid; gap: 12px; }
+label { display: grid; gap: 6px; }
+input[type="url"], input[type="text"] { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; }
+button { padding: 8px 12px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+.response { white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(0,0,0,0.05); padding: 12px; border-radius: 6px; }
+.footer { text-align: center; padding: 24px; color: #888; }
+/* htmx 请求指示器：默认隐藏，仅请求中显示（提升优先级避免被 UI 库覆盖） */
+.indicator { display: none !important; margin-left: 8px; color: #666; }
+form.htmx-request .indicator { display: inline-block !important; }
+/* 当 hx-indicator 直接绑定在元素上时，htmx 会给该元素加 htmx-request */
+.indicator.htmx-request { display: inline-block !important; }
+
+/* 表格美化 */
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.table thead th { font-weight: 600; }
+
+/* 按钮与徽标 */
+.btn { padding: 6px 10px; border: 0; border-radius: 6px; cursor: pointer; }
+.btn-primary { background: #2563eb; color: #fff; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 12px; }
+.badge-success { background: #10b981; color: #fff; }
+

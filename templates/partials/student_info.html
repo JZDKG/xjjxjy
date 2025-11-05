@@ -1,0 +1,17 @@
+<div>
+  <p><strong>HTTP 状态码：</strong> {{ status_code }}</p>
+  {% if code is not none %}
+    <p><strong>业务码：</strong> {{ code }}</p>
+  {% endif %}
+
+  {% if data %}
+    <h3>用户课程信息</h3>
+    <pre class="response">{{ data | tojson(indent=2) }}</pre>
+  {% else %}
+    <details open>
+      <summary>原始返回</summary>
+      <pre class="response">{{ raw }}</pre>
+    </details>
+  {% endif %}
+</div>
+
