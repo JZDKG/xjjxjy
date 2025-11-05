@@ -70,16 +70,19 @@ pyinstaller --noconfirm --clean ^
 # 产物在 dist\CourseBot.exe，双击即可
 ```
 
-## 使用 GitHub Actions 自动构建 Windows EXE
+## 使用 GitHub Actions 自动构建安装包（Windows x86/x64、macOS arm64）
 
-仓库已包含工作流：`.github/workflows/build-windows.yml`
+仓库已包含工作流：`.github/workflows/build-windows.yml`（多平台矩阵）
 
-- 手动触发：在 GitHub 仓库页面 → Actions → Build Windows EXE → Run workflow。
+- 手动触发：GitHub → Actions → Build Binaries → Run workflow。
 - 自动触发：推送到 `main/master` 分支会自动构建。
-- 下载方式：进入对应 Workflow Run → Artifacts → 下载 `CourseBot-windows-x64`（内含 `CourseBot.exe`）。
+- 下载方式：进入对应 Workflow Run → Artifacts 下载：
+  - `CourseBot-windows-x64`（x64 可执行）
+  - `CourseBot-windows-x86`（x86 可执行）
+  - `CourseBot-macos-arm64`（Apple Silicon 可执行）
 
 注意
-- Actions 在 Windows Runner 上用 PyInstaller 打包，无需本地 Windows 环境。
+- Actions 在 Windows/macOS Runner 上用 PyInstaller 打包，无需本地环境。
 - 若需要产出带图标或 Release 产物，我可以再加上 `upload-release-asset`/`softprops/action-gh-release`。
 
 说明

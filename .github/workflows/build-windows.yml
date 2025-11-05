@@ -1,4 +1,4 @@
-name: Build Windows EXE
+name: Build Binaries
 
 on:
   workflow_dispatch: {}
@@ -12,16 +12,36 @@ on:
       - '.github/workflows/build-windows.yml'
 
 jobs:
-  build-exe:
-    runs-on: windows-latest
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            python: '3.11'
+            arch: x64
+            artifact_name: CourseBot-windows-x64
+            is_windows: true
+          - os: windows-latest
+            python: '3.11'
+            arch: x86
+            artifact_name: CourseBot-windows-x86
+            is_windows: true
+          - os: macos-14
+            python: '3.11'
+            arch: arm64
+            artifact_name: CourseBot-macos-arm64
+            is_windows: false
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python ${{ matrix.python }} (${{ matrix.arch }})
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python }}
+          architecture: ${{ matrix.arch }}
 
       - name: Install dependencies
         run: |
@@ -29,20 +49,42 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip install pyinstaller
 
-      - name: Build with PyInstaller
+      - name: Build (Windows)
+        if: ${{ matrix.is_windows }}
+        shell: pwsh
         run: |
-          pyinstaller --noconfirm --clean ^
-            --name CourseBot ^
-            --onefile ^
-            --add-data "templates;templates" ^
-            --add-data "static;static" ^
+          pyinstaller --noconfirm --clean `
+            --name CourseBot `
+            --onefile `
+            --add-data "templates;templates" `
+            --add-data "static;static" `
             app/entry.py
 
-      - name: Upload artifact
+      - name: Build (macOS)
+        if: ${{ !matrix.is_windows }}
+        shell: bash
+        run: |
+          pyinstaller --noconfirm --clean \
+            --name CourseBot \
+            --onefile \
+            --add-data "templates:templates" \
+            --add-data "static:static" \
+            app/entry.py
+
+      - name: Upload artifact (Windows)
+        if: ${{ matrix.is_windows }}
         uses: actions/upload-artifact@v4
         with:
-          name: CourseBot-windows-x64
+          name: ${{ matrix.artifact_name }}
           path: dist/CourseBot.exe
+          if-no-files-found: error
+
+      - name: Upload artifact (macOS)
+        if: ${{ !matrix.is_windows }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: dist/CourseBot
           if-no-files-found: error
 
 
