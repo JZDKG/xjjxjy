@@ -403,6 +403,8 @@ async def get_student_courses(
     request: Request,
     access_token: str = Form(..., alias="Access_Token"),
     special_topic_id: str = Form(..., alias="specialTopicId"),
+    page_number: int = Form(1, alias="pageNumber"),
+    page_size: int = Form(8, alias="pageSize"),
 ) -> HTMLResponse:
     logger = logging.getLogger("coursebot")
     url: str = f"{BASE_URL}/studentSpecialTopic/queryCourseByStudentId"
@@ -423,8 +425,8 @@ async def get_student_courses(
         "sec-ch-ua-platform": '"macOS"',
     }
     payload: Dict[str, Any] = {
-        "pageNumber": 1,
-        "pageSize": 8,
+        "pageNumber": page_number,
+        "pageSize": page_size,
         "queryAll": False,
         "queryParam": {
             "isNecessaryStudy": None,

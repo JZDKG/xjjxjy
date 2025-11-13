@@ -49,8 +49,34 @@
         </tbody>
       </table>
     </div>
-    {% if data and data.pageable %}
-      <p>分页：第 {{ (data.number or 0) + 1 if data.number is not none else 1 }} / {{ data.totalPages or 1 }} 页，当前 {{ data.numberOfElements or (data.content|length) }} 条</p>
+    {% if data %}
+      {% set current0 = data.number or 0 %}
+      {% set total_pages = data.totalPages or 1 %}
+      <div class="flex items-center justify-between mt-2">
+        <div class="text-sm text-gray-600">
+          第 {{ current0 + 1 }} / {{ total_pages }} 页，当前 {{ data.numberOfElements or (data.content|length) }} 条，共 {{ data.totalElements or '?' }} 条
+        </div>
+        <div class="join">
+          <button
+            class="btn btn-sm join-item"
+            {% if current0 <= 0 %}disabled{% endif %}
+            hx-post="/api/student/courses"
+            hx-include="#courses-form"
+            hx-vals='{"pageNumber": {{ current0 }}, "pageSize": {{ data.size or 8 }} }'
+            hx-target="#courses"
+            hx-swap="innerHTML"
+          >上一页</button>
+          <button
+            class="btn btn-sm join-item"
+            {% if total_pages <= (current0 + 1) %}disabled{% endif %}
+            hx-post="/api/student/courses"
+            hx-include="#courses-form"
+            hx-vals='{"pageNumber": {{ current0 + 2 }}, "pageSize": {{ data.size or 8 }} }'
+            hx-target="#courses"
+            hx-swap="innerHTML"
+          >下一页</button>
+        </div>
+      </div>
     {% endif %}
   {% else %}
     <details open>
