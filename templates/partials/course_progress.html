@@ -16,6 +16,12 @@
           <span class="badge" style="background:#9ca3af;color:#fff;">已暂停</span>
         {% elif task.state == 'cancelled' %}
           <span class="badge" style="background:#6b7280;color:#fff;">已取消</span>
+        {% elif task.state == 'token_expired' %}
+          <span class="badge" style="background:#ef4444;color:#fff;">令牌已过期</span>
+        {% elif task.state == 'needs_reauth' %}
+          <span class="badge" style="background:#ef4444;color:#fff;">需要重新授权</span>
+        {% elif task.state == 'starting' or task.state == 'renewing' %}
+          <span class="badge" style="background:#f59e0b;color:#fff;">准备中</span>
         {% else %}
           <span class="badge" style="background:#f59e0b;color:#fff;">进行中</span>
         {% endif %}
@@ -27,11 +33,14 @@
 
     <div class="flex gap-2">
       {% if task.state == 'running' %}
-        <button class="btn btn-sm" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"pause"}' hx-target="closest .card-body" hx-swap="innerHTML">暂停</button>
-        <button class="btn btn-sm btn-error" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"cancel"}' hx-target="closest .card-body" hx-swap="innerHTML">取消</button>
+        <button class="btn btn-sm" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"pause"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">暂停</button>
+        <button class="btn btn-sm btn-error" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"cancel"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">取消</button>
       {% elif task.state == 'paused' %}
-        <button class="btn btn-sm btn-primary" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"resume"}' hx-target="closest .card-body" hx-swap="innerHTML">继续</button>
-        <button class="btn btn-sm btn-error" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"cancel"}' hx-target="closest .card-body" hx-swap="innerHTML">取消</button>
+        <button class="btn btn-sm btn-primary" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"resume"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">继续</button>
+        <button class="btn btn-sm btn-error" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"cancel"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">取消</button>
+      {% elif task.state == 'token_expired' or task.state == 'needs_reauth' %}
+        <button class="btn btn-sm btn-primary" hx-post="/api/course/renew-token" hx-include="#courses-form" hx-vals='{"task_id":"{{ task.task_id }}"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">使用顶部新令牌继续</button>
+        <button class="btn btn-sm btn-error" hx-post="/api/course/control" hx-vals='{"task_id":"{{ task.task_id }}","action":"cancel"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">取消</button>
       {% endif %}
     </div>
 
@@ -40,7 +49,8 @@
         <thead>
           <tr>
             <th>章节名称</th>
-            <th>进度</th>
+            <th>累计已学</th>
+            <th>当前播放位置</th>
             <th>状态</th>
           </tr>
         </thead>
@@ -53,6 +63,7 @@
                 <progress class="progress progress-primary w-full" value="{{ pct }}" max="100"></progress>
                 <div class="text-xs text-gray-600">{{ s.done_seconds }}/{{ s.total_seconds }} 秒 ({{ pct }}%)</div>
               </td>
+              <td>{{ s.playback_seconds }} 秒</td>
               <td>
                 {% if s.status == 'done' %}
                   <span class="badge badge-success">完成</span>

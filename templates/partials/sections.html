@@ -13,6 +13,7 @@
             <th>章节名称</th>
             <th>章节时长(秒)</th>
             <th>已学时长</th>
+            <th>上次播放位置</th>
             <th>未学时长</th>
             <th>总学习时长</th>
             <th>学习状态</th>
@@ -26,6 +27,7 @@
               <td>{{ s.sectionName }}</td>
               <td>{{ s.sectionDuration }}</td>
               <td>{{ s.studySumDuration or s.studyDuration }}</td>
+              <td>{{ s.lastStudyDuration or 0 }} 秒</td>
               <td>{{ s.noStudyDuration }}</td>
               <td>{{ s.allSumDuration }}</td>
               <td>

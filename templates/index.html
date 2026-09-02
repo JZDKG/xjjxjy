@@ -5,7 +5,7 @@
       <div class="card-body">
         <h2 class="card-title">认证与查询</h2>
         <form
-          class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
+          class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end"
           id="courses-form"
           hx-post="/api/student/courses"
           hx-target="#courses"
@@ -18,9 +18,12 @@
             >
             <input
               class="input input-bordered"
-              type="text"
+              id="access-token-input"
+              type="password"
               name="Access_Token"
               placeholder="粘贴 Access_Token"
+              autocomplete="off"
+              spellcheck="false"
               required
             />
           </div>
@@ -36,6 +39,23 @@
               required
             />
           </div>
+          <div class="form-control">
+            <label class="label"
+              ><span class="label-text">Refresh_Token（可选）</span></label
+            >
+            <input
+              class="input input-bordered"
+              id="refresh-token-input"
+              type="password"
+              name="Refresh_Token"
+              placeholder="用于自动续期"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <p class="form-hint md:col-span-4">
+            {% if strict %}严格网页模拟已启用：开始学习需要 Refresh_Token，并会在过期后自动刷新。{% else %}兼容模式：未填写 Refresh_Token 时不会自动续期。{% endif %}
+          </p>
           <div class="form-control">
             <button type="submit" class="btn btn-primary w-full">
               查询课程信息

@@ -1,0 +1,69 @@
+{% if not batch %}
+  <p class="text-red-600">自动课程队列不存在</p>
+{% else %}
+  <div class="space-y-2">
+    <div class="flex items-center gap-3 flex-wrap">
+      <div><span class="font-semibold">队列ID：</span>{{ batch.task_id }}</div>
+      <div><span class="font-semibold">总课程数：</span>{{ batch.courses|length }}</div>
+      <div>
+        <span class="font-semibold">状态：</span>
+        {% if batch.state == 'done' %}
+          <span class="badge badge-success">全部完成</span>
+        {% elif batch.state == 'paused' %}
+          <span class="badge" style="background:#9ca3af;color:#fff;">已暂停</span>
+        {% elif batch.state == 'cancelled' %}
+          <span class="badge" style="background:#6b7280;color:#fff;">已取消</span>
+        {% elif batch.state == 'token_expired' or batch.state == 'needs_reauth' %}
+          <span class="badge" style="background:#ef4444;color:#fff;">需要更新令牌</span>
+        {% elif batch.state == 'error' %}
+          <span class="badge" style="background:#ef4444;color:#fff;">错误</span>
+        {% else %}
+          <span class="badge" style="background:#f59e0b;color:#fff;">执行中</span>
+        {% endif %}
+      </div>
+      {% if batch.message %}<div class="text-sm text-gray-600">{{ batch.message }}</div>{% endif %}
+    </div>
+
+    <div class="flex gap-2 flex-wrap">
+      {% if batch.state == 'running' %}
+        <button class="btn btn-sm" hx-post="/api/batch/control" hx-vals='{"batch_id":"{{ batch.task_id }}","action":"pause"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">暂停队列</button>
+        <button class="btn btn-sm btn-error" hx-post="/api/batch/control" hx-vals='{"batch_id":"{{ batch.task_id }}","action":"cancel"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">取消队列</button>
+      {% elif batch.state == 'paused' %}
+        <button class="btn btn-sm btn-primary" hx-post="/api/batch/control" hx-vals='{"batch_id":"{{ batch.task_id }}","action":"resume"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">继续队列</button>
+        <button class="btn btn-sm btn-error" hx-post="/api/batch/control" hx-vals='{"batch_id":"{{ batch.task_id }}","action":"cancel"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">取消队列</button>
+      {% elif batch.state == 'token_expired' or batch.state == 'needs_reauth' %}
+        <button class="btn btn-sm btn-primary" hx-post="/api/batch/renew-token" hx-include="#courses-form" hx-vals='{"batch_id":"{{ batch.task_id }}"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">使用顶部新令牌继续</button>
+        <button class="btn btn-sm btn-error" hx-post="/api/batch/control" hx-vals='{"batch_id":"{{ batch.task_id }}","action":"cancel"}' hx-target="closest div[hx-get]" hx-swap="innerHTML">取消队列</button>
+      {% endif %}
+    </div>
+
+    <div class="overflow-auto">
+      <table class="table table-zebra min-w-full">
+        <thead><tr><th>顺序</th><th>课程</th><th>课程ID</th><th>状态</th></tr></thead>
+        <tbody>
+          {% for item in batch.courses %}
+            <tr>
+              <td>{{ loop.index }}</td><td>{{ item.name }}</td><td>{{ item.course_id }}</td>
+              <td>
+                {% if item.state == 'done' %}
+                  <span class="badge badge-success">完成</span>
+                {% elif item.state == 'running' %}
+                  <span class="badge" style="background:#f59e0b;color:#fff;">进行中</span>
+                {% elif item.state == 'paused' %}
+                  <span class="badge" style="background:#9ca3af;color:#fff;">等待令牌</span>
+                {% elif item.state == 'cancelled' %}
+                  <span class="badge" style="background:#6b7280;color:#fff;">已取消</span>
+                {% elif item.state == 'error' %}
+                  <span class="badge" style="background:#ef4444;color:#fff;">错误</span>
+                  {% if item.error %}<div class="text-xs text-gray-600">{{ item.error }}</div>{% endif %}
+                {% else %}
+                  <span class="badge" style="background:#9ca3af;color:#fff;">等待</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}

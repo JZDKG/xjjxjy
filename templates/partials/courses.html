@@ -5,7 +5,16 @@
   {% endif %}
 
   {% if data and data.content %}
-    <h3 class="text-lg font-semibold">课程列表（共 {{ data.totalElements if data.totalElements is not none else data.content|length }} 项）</h3>
+    <div class="flex items-center justify-between gap-3 flex-wrap">
+      <h3 class="text-lg font-semibold">课程列表（共 {{ data.totalElements if data.totalElements is not none else data.content|length }} 项）</h3>
+      <button
+        class="btn btn-primary"
+        hx-post="/api/batch/start"
+        hx-include="#courses-form"
+        hx-target="#run-panel"
+        hx-swap="innerHTML"
+      >按列表顺序自动执行全部课程</button>
+    </div>
     <div class="overflow-x-auto">
       <table class="table table-zebra">
         <thead>
@@ -13,7 +22,7 @@
             <th>课程ID</th>
             <th>课程名称</th>
             <th>学时</th>
-            <th>学习进度</th>
+            <th>学习进度 <span class="hint" title="服务端课程指标；不等同于章节累计秒数。">?</span></th>
           </tr>
         </thead>
         <tbody>

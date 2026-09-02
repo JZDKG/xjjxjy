@@ -1,14 +1,20 @@
-:root { color-scheme: light; }
-body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; }
-.header { padding: 16px 24px; border-bottom: 1px solid #ddd; }
-.container { max-width: 1800px; margin: 24px auto; padding: 0 16px; }
-.card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-.form { display: grid; gap: 12px; }
-label { display: grid; gap: 6px; }
-input[type="url"], input[type="text"] { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; }
-button { padding: 8px 12px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+:root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #172033; background: #f6f8fc; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: #f6f8fc; line-height: 1.45; }
+.header { border-bottom: 1px solid #e4e9f2; background: #fff; }
+.navbar { display: flex; min-height: 64px; align-items: center; gap: 16px; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.container { max-width: 1280px; margin: 32px auto; padding: 0 24px; }
+.card { border: 1px solid #e4e9f2; border-radius: 14px; background: #fff; box-shadow: 0 3px 14px rgba(25, 40, 66, .05); margin-bottom: 16px; }
+.card-body { padding: 24px; }
+.form-control { display: grid; gap: 7px; min-width: 0; }
+.label { display: block; font-size: .875rem; font-weight: 600; color: #35425b; }
+.label-text { display: block; }
+input[type="url"], input[type="text"], input[type="password"] { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; color: #172033; background: #fff; font: inherit; }
+input:focus { outline: 3px solid rgba(37, 99, 235, .16); border-color: #2563eb; }
+button { min-height: 40px; padding: 8px 13px; border: 1px solid transparent; border-radius: 8px; background: #2563eb; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover:not(:disabled) { filter: brightness(.96); }
 .response { white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(0,0,0,0.05); padding: 12px; border-radius: 6px; }
-.footer { text-align: center; padding: 24px; color: #888; }
+.footer { text-align: center; padding: 24px; color: #7b879a; font-size: .875rem; }
 /* htmx 请求指示器：默认隐藏，仅请求中显示（提升优先级避免被 UI 库覆盖） */
 .indicator { display: none !important; margin-left: 8px; color: #666; }
 form.htmx-request .indicator { display: inline-block !important; }
@@ -16,14 +22,62 @@ form.htmx-request .indicator { display: inline-block !important; }
 .indicator.htmx-request { display: inline-block !important; }
 
 /* 表格美化 */
-.table { width: 100%; border-collapse: collapse; }
-.table th, .table td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-.table thead th { font-weight: 600; }
+.table { width: 100%; border-collapse: collapse; background: #fff; }
+.table th, .table td { padding: 11px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: middle; }
+.table thead th { color: #596780; font-size: .8125rem; font-weight: 600; }
+.table-zebra tbody tr:nth-child(even) { background: #f8fafc; }
+.table tbody tr:hover { background: #f1f5f9; }
 
 /* 按钮与徽标 */
-.btn { padding: 6px 10px; border: 0; border-radius: 6px; cursor: pointer; }
+.btn { min-height: 34px; padding: 6px 11px; border: 1px solid transparent; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 .btn-primary { background: #2563eb; color: #fff; }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 12px; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 9999px; font-size: 12px; line-height: 1.2; }
 .badge-success { background: #10b981; color: #fff; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.space-y-2 > * + * { margin-top: 8px; }
+.space-y-4 > * + * { margin-top: 16px; }
+.items-end { align-items: end; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-none { flex: none; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.overflow-auto, .overflow-x-auto { overflow: auto; }
+.w-full { width: 100%; }
+.min-w-full { min-width: 100%; }
+.mt-2 { margin-top: 8px; }
+.pr-4 { padding-right: 16px; }
+.text-xl { font-size: 1.25rem; }
+.text-lg { font-size: 1.125rem; }
+.font-semibold { font-weight: 600; }
+.text-sm { font-size: .875rem; }
+.text-xs { font-size: .75rem; }
+.text-red-600 { color: #dc2626; }
+.text-gray-500, .text-gray-600 { color: #6b7280; }
+.card-title { margin: 0 0 16px; font-size: 1.2rem; }
+.btn-error { background: #dc2626; }
+.btn-success { background: #059669; }
+.btn-outline { background: #fff; color: #1d4ed8; border: 1px solid #1d4ed8; }
+.btn-sm { font-size: .875rem; }
+.progress { accent-color: #2563eb; }
+.form-hint { margin: 0; color: #6b7280; font-size: .8125rem; }
+.hint { display: inline-block; width: 1rem; height: 1rem; border-radius: 50%; background: #64748b; color: #fff; text-align: center; font-size: .75rem; }
+.progress { width: 100%; height: .55rem; border: 0; border-radius: 999px; overflow: hidden; background: #dbe4f1; }
+.progress::-webkit-progress-bar { background: #dbe4f1; }
+.progress::-webkit-progress-value { background: #2563eb; border-radius: 999px; }
+.progress::-moz-progress-bar { background: #2563eb; border-radius: 999px; }
+.join { display: inline-flex; }
+.join .btn { border-radius: 0; }
+.join .btn:first-child { border-radius: 8px 0 0 8px; }
+.join .btn:last-child { border-radius: 0 8px 8px 0; }
+details summary { cursor: pointer; font-weight: 600; }
+pre { margin: 8px 0 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .8125rem; }
+@media (min-width: 768px) { .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .md\:col-span-4 { grid-column: span 1 / span 4; } }
+@media (max-width: 767px) { .navbar, .container { padding-left: 16px; padding-right: 16px; } .navbar { min-height: 56px; } .navbar .flex-none { display: none; } .card-body { padding: 18px; } .table th, .table td { padding: 9px; } }
 
